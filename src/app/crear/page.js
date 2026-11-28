@@ -37,6 +37,7 @@ const CATEGORIAS = [
     { id: "Amistad", label: "Amistad", simbolo: "✦" },
     { id: "Familia", label: "Familia", simbolo: "❦" },
     { id: "Agradecimiento", label: "Agradecimiento", simbolo: "🕊️" },
+    {id : "Cumpleaños", label: "Cumpleaños", simbolo: "🎂"}
 ];
 
 const FRASES_RAPIDAS = [
@@ -100,6 +101,13 @@ const ACABADOS_PAPEL = [
         fondoTarjeta: "bg-white",
     },
     {
+        id: "cumple",
+        nombre: "Cumple",
+        colorCirculo: "bg-gradient-to-br from-[#F9C6D3] to-[#E8B96D]",
+        colorIcono: "text-[#B66C7B]",
+        fondoTarjeta: "bg-gradient-to-br from-[#FFF7ED] via-[#FFF0F4] to-[#FDE7D3]",
+    },
+    {
         id: "rose-silk",
         nombre: "Seda Rosa",
         colorCirculo: "bg-[#D9AD9A]",
@@ -122,7 +130,7 @@ const ACABADOS_PAPEL = [
     },
     {
         id: "velvet",
-        nombre: "Terciopelo",
+        nombre: "Tercio pelo",
         colorCirculo: "bg-[#E8A5B7]",
         colorIcono: "text-[#BE456A]",
         fondoTarjeta: "bg-[#F9DCE3]",
@@ -253,9 +261,10 @@ export default function EditorDedicatoriaPage() {
     };
 
     const seleccionarAcabado = (acabado) => {
-        if (!esPremium && acabado.id !== "blanco") {
+        const acabadosGratis = ["blanco", "cumple"]
+        if (!esPremium && !acabadosGratis.includes(acabado.id)) {
             setErrorForm(
-                "Los acabados de papel personalizados son de DediLove Premium (€2.73/mes con PayPal). El fondo gratuito es blanco."
+                "Los acabados de papel personalizados son de DediLove Premium (€2.73/mes con PayPal).  Puedes elegir Blanco o Cumpleaños gratis."
             );
             return;
         }
@@ -390,8 +399,16 @@ export default function EditorDedicatoriaPage() {
 
             setMensajeEstado("Guardando dedicatoria en Firestore...");
 
-            const tipografiaFinal = esPremium ? estiloTipografia : ESTILOS_TIPOGRAFIA[0];
-            const acabadoFinal = esPremium ? acabadoPapel : ACABADOS_PAPEL[0];
+            const tipografiaFinal = esPremium
+                ? estiloTipografia
+                : ESTILOS_TIPOGRAFIA[0];
+            const acabadoFinal = esPremium
+                ? acabadoPapel
+                : (
+                    ["blanco", "cumple"].includes(acabadoPapel?.id)
+                        ? acabadoPapel
+                        : ACABADOS_PAPEL[0]
+                );
 
             const esDestacada =
                 esPremium &&
@@ -481,76 +498,77 @@ export default function EditorDedicatoriaPage() {
                 className="hidden"
             />
 
-            
-{/* Encabezado superior fijo */}
-<header
-    className={`fixed top-0 w-full z-40 pt-safe backdrop-blur-xl transition-colors duration-300 ${
-        modoNoche
-            ? "bg-[#081024]/90 border-b border-indigo-400/15 shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
-            : "bg-surface/90 border-b border-black/[0.04] shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
-    }`}
->
-    <div className="h-16 max-w-2xl mx-auto px-4 sm:px-5 flex items-center justify-between">
 
-        {/* Lado izquierdo */}
-        <div className="flex items-center gap-2.5 min-w-0">
-
-            {/* Volver */}
-            <button
-                type="button"
-                aria-label="Volver"
-                onClick={() => router.back()}
-                className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition-colors ${
-                    modoNoche
-                        ? "text-slate-300 hover:text-rose-300 hover:bg-slate-800/80"
-                        : "text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
-                }`}
+            {/* Encabezado superior fijo */}
+            <header
+                className={`fixed top-0 w-full z-40 pt-safe backdrop-blur-xl transition-colors duration-300 ${modoNoche
+                        ? "bg-[#081024]/90 border-b border-indigo-400/15 shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
+                        : "bg-surface/90 border-b border-black/[0.04] shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+                    }`}
             >
-                <ChevronLeft className="w-5 h-5" />
-            </button>
+                <div className="h-16 max-w-2xl mx-auto px-4 sm:px-5 flex items-center justify-between">
 
-            {/* Logo */}
-            <div className="w-9 h-9 shrink-0 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
-                <img
-                    src={logo?.src}
-                    alt="DediLove"
-                    className="w-8 h-8 object-contain"
-                />
-            </div>
+                    {/* Lado izquierdo */}
+                    <div className="flex items-center gap-2.5 min-w-0">
 
-            {/* Identidad */}
-            <div className="flex flex-col justify-center min-w-0">
-                <span
-                    className={`font-serif text-[16px] leading-5 font-semibold truncate ${
-                        modoNoche ? "text-slate-100" : "text-on-surface"
-                    }`}
-                >
-                    Nueva dedicatoria
-                </span>
+                        {/* Volver */}
+                        <button
+                            type="button"
+                            aria-label="Volver"
+                            onClick={() => router.back()}
+                            className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition-colors ${modoNoche
+                                    ? "text-slate-300 hover:text-rose-300 hover:bg-slate-800/80"
+                                    : "text-on-surface-variant hover:text-primary hover:bg-surface-container-low"
+                                }`}
+                        >
+                            <ChevronLeft className="w-5 h-5" />
+                        </button>
 
-                <span
-                    className={`text-[10px] leading-4 font-medium tracking-wide ${
-                        modoNoche ? "text-slate-400" : "text-on-surface-variant"
-                    }`}
-                >
-                    DediLove
-                </span>
-            </div>
-        </div>
+                        {/* Logo */}
+                        <div className="w-9 h-9 shrink-0 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+                            <img
+                                src={logo?.src}
+                                alt="DediLove"
+                                className="w-8 h-8 object-contain"
+                            />
+                        </div>
 
-        {/* Lado derecho */}
-        <div className="flex items-center gap-2 shrink-0">
+                        {/* Identidad */}
+                        <div className="flex flex-col justify-center min-w-0">
+                            <span
+                                className={`font-serif text-[16px] leading-5 font-semibold truncate ${modoNoche ? "text-slate-100" : "text-on-surface"
+                                    }`}
+                            >
+                                Nueva dedicatoria
+                            </span>
 
-            <BotonModoNoche className="h-9 px-3" />
+                            <span
+                                className={`text-[10px] leading-4 font-medium tracking-wide ${modoNoche ? "text-slate-400" : "text-on-surface-variant"
+                                    }`}
+                            >
+                                DediLove
+                            </span>
+                        </div>
+                    </div>
 
-            {/* Perfil */}
-            <div className="w-9 h-9 rounded-full bg-primary-fixed text-primary font-serif text-xs font-bold flex items-center justify-center ring-2 ring-primary-fixed/70">
-                {(user?.displayName || "D").charAt(0).toUpperCase()}
-            </div>
-        </div>
+                    {/* Lado derecho */}
+                    <div className="flex items-center gap-2 shrink-0">
 
-    </div>
-</header>
+                        <BotonModoNoche className="h-9 px-3" />
+
+                        {/* Perfil */}
+                        {/* Perfil */}
+                        <Link
+                            href="/perfil"
+                            aria-label="Ir al perfil"
+                            className="relative z-10 cursor-pointer w-9 h-9 rounded-full bg-primary-fixed text-primary font-serif text-xs font-bold flex items-center justify-center ring-2 ring-primary-fixed/70 hover:opacity-90 transition-opacity"
+                        >
+                            {(user?.displayName || "D").charAt(0).toUpperCase()}
+                        </Link>
+                    </div>
+
+                </div>
+            </header>
 
             {/* Contenido principal */}
             <main className="flex-1 w-full max-w-2xl mx-auto pt-20 pb-28 px-5">
@@ -682,12 +700,57 @@ export default function EditorDedicatoriaPage() {
                     </div>
 
                     {/* Lienzo de la carta */}
+
+                    {/* Lienzo de la carta */}
                     <div
-                        className={`${acabadoPapel.fondoTarjeta} rounded-2xl p-5 flex flex-col relative overflow-hidden transition-all duration-300 ${modoNoche
-                            ? "ring-1 ring-indigo-300/20 shadow-[0_14px_34px_rgba(0,0,0,0.5)]"
-                            : "shadow-md border border-slate-200/70"
+                        className={`${acabadoPapel.fondoTarjeta} rounded-2xl p-5 sm:p-6 flex flex-col relative overflow-hidden transition-all duration-300 ${modoNoche
+                                ? "ring-1 ring-indigo-300/20 shadow-[0_14px_34px_rgba(0,0,0,0.5)]"
+                                : "shadow-md border border-slate-200/70"
                             }`}
                     >
+                        {/* Decoración especial de cumpleaños */}
+                        {acabadoPapel.id === "cumple" && (
+                            <>
+                                {/* Destellos superiores */}
+                                <div className="absolute top-3 left-4 text-[#D6A34D]/70 text-xl pointer-events-none">
+                                    ✦
+                                </div>
+
+                                <div className="absolute top-7 right-7 text-[#D6A34D]/80 text-2xl pointer-events-none">
+                                    ✧
+                                </div>
+
+                                <div className="absolute top-16 left-10 text-[#D98FA5]/60 text-sm pointer-events-none">
+                                    ✦
+                                </div>
+
+                                {/* Círculos decorativos */}
+                                <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#F9C6D3]/35 blur-2xl pointer-events-none" />
+
+                                <div className="absolute -bottom-12 -left-10 w-36 h-36 rounded-full bg-[#E8B96D]/20 blur-2xl pointer-events-none" />
+
+                                {/* Cabecera de cumpleaños */}
+                                <div className="relative z-10 flex flex-col items-center mb-5 pt-2">
+                                    <span className="text-[#B87970] text-[10px] font-bold uppercase tracking-[0.3em]">
+                                        Un día especial
+                                    </span>
+
+                                    <div className="flex items-center gap-2 mt-1">
+                                        <span className="text-[#D6A34D] text-sm">✦</span>
+
+                                        <span className="font-serif italic text-[#A96879] text-xl sm:text-2xl">
+                                            ¡Feliz cumpleaños!
+                                        </span>
+
+                                        <span className="text-[#D6A34D] text-sm">✦</span>
+                                    </div>
+
+                                    <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#D6A34D] to-transparent mt-3" />
+                                </div>
+                            </>
+                        )}
+
+                        {/* Decoración general */}
                         <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-primary-fixed/25 pointer-events-none blur-2xl" />
 
                         {/* Frases rápidas */}
@@ -703,11 +766,11 @@ export default function EditorDedicatoriaPage() {
                                         key={item.etiqueta}
                                         type="button"
                                         onClick={() => insertarFrase(item.texto)}
-                                        className="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-primary-fixed-dim text-on-surface text-xs shadow-2xs whitespace-nowrap transition-colors active:scale-95 shrink-0"
+                                        className="px-3 py-1.5 rounded-full bg-white/70 hover:bg-white text-slate-700 text-xs shadow-2xs whitespace-nowrap transition-colors active:scale-95 shrink-0"
                                     >
                                         <span>{item.etiqueta}</span>
                                         {item.extra && (
-                                            <span className="text-on-surface-variant text-[11px] ml-1">
+                                            <span className="text-slate-500 text-[11px] ml-1">
                                                 {item.extra}
                                             </span>
                                         )}
@@ -737,12 +800,25 @@ export default function EditorDedicatoriaPage() {
                                     {estiloTipografia.etiquetaIndicador} • {acabadoPapel.nombre}
                                 </span>
                             </div>
+
                             <div className="text-xs font-medium">
                                 <span className="text-primary font-bold">{mensaje.length}</span> /{" "}
                                 {limiteCaracteres} caracteres
                             </div>
                         </div>
+
+                        {/* Detalle inferior */}
+                        {acabadoPapel.id === "cumple" && (
+                            <div className="relative z-10 flex justify-center items-center gap-3 mt-5 pt-3 border-t border-[#D6A34D]/30">
+                                <span className="text-[#D6A34D] text-xs">✧</span>
+                                <span className="font-serif italic text-[#B87970] text-sm">
+                                    Con cariño, para ti
+                                </span>
+                                <span className="text-[#D6A34D] text-xs">✧</span>
+                            </div>
+                        )}
                     </div>
+
 
                     {/* Firma del remitente */}
                     <div
@@ -886,7 +962,7 @@ export default function EditorDedicatoriaPage() {
                                 {!esPremium && (
                                     <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-secondary">
                                         <Lock className="w-3 h-3" />
-                                        Blanco gratis
+                                        2 acabados gratis
                                     </span>
                                 )}
                             </div>
@@ -894,7 +970,7 @@ export default function EditorDedicatoriaPage() {
                             <div className="grid grid-cols-5 gap-2">
                                 {ACABADOS_PAPEL.map((acabado) => {
                                     const seleccionado = acabadoPapel.id === acabado.id;
-                                    const bloqueado = !esPremium && acabado.id !== "blanco";
+                                    const bloqueado = !esPremium && !["blanco", "cumple"].includes(acabado.id);
                                     return (
                                         <button
                                             key={acabado.id}

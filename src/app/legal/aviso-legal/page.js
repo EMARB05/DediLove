@@ -14,9 +14,9 @@ export default function AvisoLegalPage() {
         <strong>DediLove</strong>:
       </p>
       <ul className="list-disc pl-5 space-y-1">
-        <li><strong>Titular / Responsable:</strong>Emanuel Rodriguez Baltazar</li>
+        <li><strong>Titular / Responsable: </strong>Emanuel Rodriguez Baltazar</li>
         <li><strong>NIF / CIF:</strong> Z2051868C</li>
-        <li><strong>Domicilio:</strong> Rua Recreo 88, A Coruña, 15680,España</li>
+        <li><strong>Domicilio:</strong> Rua Recreo 88, A Coruña, 15680, España</li>
         <li><strong>Correo electrónico:</strong> emanuel.abner.rodriguez@gmail.com</li>
         <li><strong>Sitio web:</strong> https://dedilovee.netlify.app</li>
       </ul>

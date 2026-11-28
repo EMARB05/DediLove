@@ -116,6 +116,7 @@ const CATEGORIAS = [
   { id: "Amistad", label: "Amistad" },
   { id: "Familia", label: "Familia" },
   { id: "Agradecimiento", label: "Agradecimiento" },
+  { id: "Cumpleaños", label: "Cumpleaños"}
 ];
 
 export default function MuroPublicoPage() {
@@ -431,7 +432,9 @@ export default function MuroPublicoPage() {
         <div className="flex flex-col gap-6">
           {dedicatoriasFiltradas.map((item) => {
             const dioLike = Boolean(likesDados[item.id]);
-            const fondo = FONDOS_PAPEL[item.acabadoPapel] || FONDOS_PAPEL["rose-silk"];
+            const fondo = item.acabadoPapel === "cumple"
+              ? "bg-gradient-to-br from-[#FFF7ED] via-[#FFF0F4] to-[#FDE7D3]"
+              : FONDOS_PAPEL[item.acabadoPapel] || FONDOS_PAPEL["rose-silk"];
             const claseTexto = ESTILOS_TEXTO[item.estiloTipografia] || ESTILOS_TEXTO.editorial;
             const totalLikes = item.likes;
             const estaGuardado = Boolean(guardados[item.id]);
@@ -455,6 +458,89 @@ export default function MuroPublicoPage() {
                   
                   `}
               >
+
+                {/* Decoración de cumpleaños */}
+                {item.acabadoPapel === "cumple" && (
+                  <>
+                    {/* Marco dorado */}
+                    <div className="absolute inset-2.5 rounded-xl border border-[#D9A85F]/30 pointer-events-none" />
+
+                    {/* Destellos */}
+                    {/* Pastelito de cumpleaños */}
+<div className="absolute top-3 right-5 w-9 h-9 pointer-events-none z-0 rotate-6 drop-shadow-sm">
+  <svg
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-full h-full"
+    aria-hidden="true"
+  >
+    {/* Llama */}
+    <path
+      d="M24 3C20 8 22 11 24 12C27 10 27 7 24 3Z"
+      fill="#E8B96D"
+    />
+
+    {/* Vela */}
+    <rect x="22.5" y="11" width="3" height="9" rx="1.5" fill="#D98FA6" />
+
+    {/* Crema superior */}
+    <path
+      d="M9 25C9 21 15 21 17 23C19 19 27 19 29 23C33 20 39 22 39 25V29H9V25Z"
+      fill="#FFF7ED"
+      stroke="#D9A85F"
+      strokeWidth="1.2"
+    />
+
+    {/* Bizcocho */}
+    <path
+      d="M10 28H38V39C38 41 36 42 34 42H14C12 42 10 41 10 39V28Z"
+      fill="#E9AFC0"
+      stroke="#C98299"
+      strokeWidth="1.2"
+    />
+
+    {/* Decoración de crema */}
+    <path
+      d="M10 31C14 34 17 29 21 32C25 35 29 29 33 32C35 33 37 32 38 31"
+      stroke="#FFF7ED"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+
+    {/* Base dorada */}
+    <path
+      d="M8 42H40"
+      stroke="#D6A34F"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+</div>
+
+                    <span className="absolute top-16 right-12 text-[#D98FA6]/80 text-sm pointer-events-none">
+                      ✧
+                    </span>
+
+                    <span className="absolute top-8 left-8 text-[#D6A34F]/70 text-lg pointer-events-none">
+                      ✧
+                    </span>
+
+                    {/* Confeti */}
+                    <div className="absolute top-28 right-6 flex flex-col gap-5 pointer-events-none">
+                      <span className="w-2 h-2 rounded-full bg-[#E8B96D]/70" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D98FA6]/70 ml-3" />
+                      <span className="w-2 h-2 rounded-full bg-[#E8B96D]/70 ml-1" />
+                    </div>
+
+                    {/* Etiqueta */}
+                    <div className="relative z-10 flex justify-center mb-4">
+                      <span className="px-4 py-1.5 rounded-full bg-white/70 border border-[#E8B96D]/40 text-[#A87938] text-[10px] font-bold uppercase tracking-[0.18em]">
+                        ✦ Un día especial ✦
+                      </span>
+                    </div>
+                  </>
+                )}
                 {item.destacada && (
                   <>
                     <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full blur-2xl pointer-events-none ${modoNoche
@@ -467,19 +553,21 @@ export default function MuroPublicoPage() {
                 )}
 
                 <div className="flex items-center justify-between gap-2 mb-3.5 relative z-10">
-                  <div
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${item.destacada
-                      ? "bg-secondary-fixed text-on-secondary-fixed shadow-xs"
-                      : "bg-primary-fixed/70 text-primary"
-                      }`}
-                  >
-                    {item.destacada ? (
-                      <Sparkles className="w-3.5 h-3.5 text-secondary" />
-                    ) : (
-                      renderBadgeIcon(item.categoria)
-                    )}
-                    <span>{item.etiqueta}</span>
-                  </div>
+                 {item.acabadoPapel !== "cumple" && (
+  <div
+    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${item.destacada
+      ? "bg-secondary-fixed text-on-secondary-fixed shadow-xs"
+      : "bg-primary-fixed/70 text-primary"
+      }`}
+  >
+    {item.destacada ? (
+      <Sparkles className="w-3.5 h-3.5 text-secondary" />
+    ) : (
+      renderBadgeIcon(item.categoria)
+    )}
+    <span>{item.etiqueta}</span>
+  </div>
+)}
 
                   <div className="flex items-center gap-2 text-on-surface-variant text-xs">
 
@@ -657,9 +745,9 @@ export default function MuroPublicoPage() {
             DediLove • Recuerdos vivos
           </p>
         </div>
-       <FooterLegal/>
+        <FooterLegal />
       </main>
-      
+
 
 
 
