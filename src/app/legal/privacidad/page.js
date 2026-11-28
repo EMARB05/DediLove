@@ -20,7 +20,7 @@ export default function PrivacidadPage() {
         <strong>Emanuel Rodriguez Baltazar</strong>, NIF/CIF{" "}
         <strong>Z2051868C</strong>, domicilio en{" "}
         <strong>Rua Recreo 88, 15680, A Coruña, España</strong> y correo de contacto{" "}
-        <strong>emanuel.abner.rodriguez@gmail.com</strong>.
+        <strong>dedilovee@gmail.com</strong>.
       </p>
 
       <h2 className="text-lg font-bold pt-2">2. Datos tratados y finalidades</h2>
@@ -61,7 +61,7 @@ export default function PrivacidadPage() {
         Conservamos los datos mientras exista relación activa o durante los
         plazos legales exigidos. Puedes solicitar acceso, rectificación,
         supresión, oposición, limitación o portabilidad escribiendo a{" "}
-        <strong>emanuel.abner.rodriguez@gmail.com</strong>, y reclamar ante la AEPD (
+        <strong>dedilovee@gmail.com</strong>, y reclamar ante la AEPD (
         <code>www.aepd.es</code>).
       </p>
     </DocumentoLegal>
