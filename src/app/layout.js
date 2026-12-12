@@ -21,6 +21,9 @@ export const metadata = {
   title: "DediLove — Dedicatorias y Álbumes Privados",
   description:
     "Comparte dedicatorias románticas, de amistad y familia, y guarda recuerdos en álbumes privados.",
+    verification: {
+    google: "3az4geEHehlIFnxSfEncHNZFwe1etxxFcLz79orPQGA",
+  },
 };
 
 export default function RootLayout({ children }) {
