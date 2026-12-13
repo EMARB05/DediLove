@@ -8,7 +8,7 @@ export default function PrivacidadPage() {
   return (
     <DocumentoLegal
       titulo="Política de Privacidad"
-      actualizado="25 de noviembre de 2026"
+      actualizado="13 de diciembre de 2026"
     >
       <p>
         En <strong>DediLove</strong> tratamos tus datos personales conforme al
@@ -43,6 +43,11 @@ export default function PrivacidadPage() {
           <strong>Seguridad:</strong> registros técnicos e intentos fallidos de
           acceso para prevenir abusos.
         </li>
+        <li>
+          <strong>Analítica web (opcional):</strong> métricas de uso agregadas
+          mediante <strong>Google Analytics</strong>, únicamente si otorgas tu
+          consentimiento previo en el banner de cookies.
+        </li>
       </ul>
 
       <h2 className="text-lg font-bold pt-2">3. Base legal y encargados</h2>
@@ -50,8 +55,8 @@ export default function PrivacidadPage() {
         Tratamos los datos por ejecución del servicio solicitado, cumplimiento
         legal, interés legítimo en seguridad y, cuando aplique, consentimiento.
         Utilizamos proveedores tecnológicos como{" "}
-        <strong>Google (Firebase / Firestore / Auth)</strong>,{" "}
-        <strong>[Cloudinary / proveedor de imágenes]</strong> y{" "}
+        <strong>Google (Firebase / Firestore / Auth / Analytics)</strong>,{" "}
+        <strong>Netlify</strong> (alojamiento web) y{" "}
         <strong>PayPal</strong>, pudiendo implicar transferencias
         internacionales amparadas en garantías del RGPD.
       </p>

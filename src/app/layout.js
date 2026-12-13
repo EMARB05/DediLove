@@ -3,6 +3,8 @@ import { AuthProvider } from "../context/AuthContext";
 import "./globals.css";
 import { ProveedorTema } from "@/components/ProveedorTema";
 import Link from "next/link";
+import CookieBanner from "@/components/CookieBanner";
+import AnalyticsCondicional from "@/components/AnalyticsCondicional";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -35,7 +37,10 @@ export default function RootLayout({ children }) {
       <body className="bg-[#fcf9f7] font-sans text-[#1b1c1b] antialiased min-h-screen flex flex-col">
         <ProveedorTema>
           <AuthProvider>
-            <div className="flex-1 flex flex-col">{children}</div>
+            <div className="flex-1 flex flex-col">{children}
+              <CookieBanner/>
+              <AnalyticsCondicional/>
+            </div>
           </AuthProvider>
         </ProveedorTema>
       
